@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/libre-baskerville-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/libre-baskerville-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=13">
+<link rel="stylesheet" href="/assets/css/site.css?v=14">
 <meta name="theme-color" content="#F6F4EF">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -98,51 +98,13 @@
 <div class="f-cab f-ac esq">
 <h2><a href="/assessoria-contabil-e-tributaria/">Assessoria contábil e tributária</a></h2>
 <p>Por projeto fechado ou acompanhamento mensal.</p>
+<p class="mais"><a href="/assessoria-contabil-e-tributaria/">Ver mais detalhes</a></p>
 </div>
-<section class="f-det f-ad" aria-labelledby="t-metodo">
-<h3 id="t-metodo" class="esq">Como trabalhamos na assessoria</h3>
-<ol class="passos">
-<li><span class="n" aria-hidden="true">1</span><span><strong>Análise inicial</strong><span>Conversa e leitura dos documentos para entender a rotina e os pontos de atenção.</span></span></li>
-<li><span class="n" aria-hidden="true">2</span><span><strong>Proposta escrita</strong><span>Escopo, prazo e honorários, por projeto ou por mês.</span></span></li>
-<li><span class="n" aria-hidden="true">3</span><span><strong>Contrato</strong><span>Prestação de serviços formalizada antes do início dos trabalhos.</span></span></li>
-<li><span class="n" aria-hidden="true">4</span><span><strong>Diagnóstico, plano e entregáveis</strong><span>Pontos de melhoria organizados por impacto e por risco, com o plano de trabalho e os entregáveis definidos.</span></span></li>
-<li><span class="n" aria-hidden="true">5</span><span><strong>Entrega, implementação e acompanhamento</strong><span>Entrega dos trabalhos, implementação com a equipe e o contador da empresa, rotinas documentadas e acompanhamento dos resultados.</span></span></li>
-</ol>
-</section>
 <div class="f-cab f-pc">
 <h2><a href="/pericia-contabil/">Perícia contábil</a></h2>
 <p>Assistência técnica às partes em processos judiciais e arbitragens.</p>
+<p class="mais"><a href="/pericia-contabil/">Ver mais detalhes</a></p>
 </div>
-<section class="f-det f-pd" aria-labelledby="t-materias">
-<h3 id="t-materias">Matérias e ações</h3>
-<div class="abas" role="tablist" aria-label="Matérias" hidden>
-<button type="button" role="tab" id="aba-tributario" aria-controls="painel-tributario" aria-selected="true" tabindex="0">Tributário</button>
-<button type="button" role="tab" id="aba-societario" aria-controls="painel-societario" aria-selected="false" tabindex="-1">Societário</button>
-<button type="button" role="tab" id="aba-contabil" aria-controls="painel-contabil" aria-selected="false" tabindex="-1">Contábil</button>
-<button type="button" role="tab" id="aba-financeiro" aria-controls="painel-financeiro" aria-selected="false" tabindex="-1">Financeiro</button>
-<button type="button" role="tab" id="aba-trabalhista" aria-controls="painel-trabalhista" aria-selected="false" tabindex="-1">Trabalhista</button>
-</div>
-<div class="painel" role="tabpanel" id="painel-tributario" aria-labelledby="aba-tributario" tabindex="0">
-<h4>Tributário</h4>
-<ul><li>Repetição de indébito</li><li>Revisão de cálculo em execução fiscal</li><li>Compensações contestadas</li></ul>
-</div>
-<div class="painel" role="tabpanel" id="painel-societario" aria-labelledby="aba-societario" tabindex="0">
-<h4>Societário</h4>
-<ul><li>Apuração de haveres</li><li>Dissolução de sociedade e exclusão de sócio</li><li>Ajuste de preço pós-aquisição</li><li>Avaliação de patrimônio incorporado</li></ul>
-</div>
-<div class="painel" role="tabpanel" id="painel-contabil" aria-labelledby="aba-contabil" tabindex="0">
-<h4>Contábil</h4>
-<ul><li>Ação de exigir contas</li><li>Exibição de livros contábeis</li><li>Créditos em recuperação judicial</li><li>Lucros cessantes</li></ul>
-</div>
-<div class="painel" role="tabpanel" id="painel-financeiro" aria-labelledby="aba-financeiro" tabindex="0">
-<h4>Financeiro</h4>
-<ul><li>Liquidação de sentença cível</li><li>Revisional bancária e contratual</li><li>Consignação em pagamento</li><li>Títulos de crédito e cálculo de multas</li></ul>
-</div>
-<div class="painel" role="tabpanel" id="painel-trabalhista" aria-labelledby="aba-trabalhista" tabindex="0">
-<h4>Trabalhista</h4>
-<ul><li>Liquidação de sentença trabalhista</li><li>Impugnação de cálculos de liquidação</li><li>Verbas rescisórias, horas extras e reflexos</li></ul>
-</div>
-</section>
 </div>
 </div>
 
@@ -201,34 +163,6 @@
   var f=document.querySelector('.flutua'),b=document.querySelector('.abertura .botao');
   if(!f||!b||!('IntersectionObserver' in window))return;
   new IntersectionObserver(function(e){f.classList.toggle('recolhido',e[0].isIntersecting);}).observe(b);
-})();
-(function(){
-  var lista=document.querySelector('[role="tablist"]');
-  if(!lista)return;
-  document.documentElement.classList.add('js');
-  var abas=[].slice.call(lista.querySelectorAll('[role="tab"]'));
-  function ativa(i,foco){
-    abas.forEach(function(a,k){
-      var sel=k===i;
-      a.setAttribute('aria-selected',sel);
-      a.tabIndex=sel?0:-1;
-      document.getElementById(a.getAttribute('aria-controls')).hidden=!sel;
-    });
-    if(foco)abas[i].focus();
-  }
-  abas.forEach(function(a,i){
-    a.addEventListener('click',function(){ativa(i,false);});
-    a.addEventListener('keydown',function(e){
-      var n=abas.length,j=null;
-      if(e.key==='ArrowRight')j=(i+1)%n;
-      else if(e.key==='ArrowLeft')j=(i-1+n)%n;
-      else if(e.key==='Home')j=0;
-      else if(e.key==='End')j=n-1;
-      if(j!==null){e.preventDefault();ativa(j,true);}
-    });
-  });
-  lista.hidden=false;
-  ativa(0,false);
 })();
 </script>
 </body>
