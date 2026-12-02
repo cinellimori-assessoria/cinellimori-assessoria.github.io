@@ -59,14 +59,15 @@ a:hover{color:var(--grafite)}
 /* Razão: o fio da haste continua entre as duas frentes */
 .razao{position:relative}
 .razao::before{content:"";position:absolute;left:calc(50% - 1px);top:0;bottom:0;width:2px;background:var(--grafite);transform-origin:top}
-.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:128px;row-gap:48px;align-items:start}
-.frentes{padding:clamp(64px,8vw,96px) 0 40px}
+.frentes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"ac pc" "ad pd";column-gap:128px;align-items:start;padding-block:clamp(64px,8vw,96px) clamp(72px,9vw,104px)}
+.f-ac{grid-area:ac}.f-pc{grid-area:pc}.f-ad{grid-area:ad}.f-pd{grid-area:pd}
+.f-cab{padding-bottom:40px}
+.f-det{padding-top:40px}
 .frentes h2{font-size:clamp(26px,2.6vw,32px);line-height:1.25;margin:0 0 12px}
 .frentes h2 a{color:var(--grafite)}
-.frentes p{margin:0;color:var(--cinza)}
+.f-cab p{margin:0;color:var(--cinza)}
 .esq{text-align:right}
-.detalhe{padding:40px 0 clamp(72px,9vw,104px)}
-.detalhe h3{font-size:22px;margin:0 0 26px}
+.f-det h3{font-size:22px;margin:0 0 26px}
 .passos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:22px;text-align:left}
 .passos li{display:grid;grid-template-columns:44px 1fr;gap:14px}
 .passos .n{color:var(--patina);font-size:22px;line-height:1.3}
@@ -231,7 +232,12 @@ a:hover{color:var(--grafite)}
 @media (max-width:760px){
   .topo .marca img{width:260px}
   .menu{gap:4px 18px;font-size:14px}
-  .duas,.rt .grade{grid-template-columns:1fr}
+  .rt .grade{grid-template-columns:1fr}
+  .frentes{grid-template-columns:1fr;grid-template-areas:none}
+  .f-ac,.f-pc,.f-ad,.f-pd{grid-area:auto}
+  .f-cab{padding-bottom:0}
+  .f-det{padding-top:32px}
+  .f-pc{margin-top:56px;padding-top:48px;border-top:8px solid var(--grafite)}
   .razao::before{display:none}
   .esq{text-align:left}
   .foto{justify-self:start;max-width:320px}
