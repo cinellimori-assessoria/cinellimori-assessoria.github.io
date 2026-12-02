@@ -3,18 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Cinelli Mori Assessoria</title>
+<title>Página não encontrada. Cinelli Mori Assessoria</title>
+<meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<style>
-html,body{height:100%;margin:0}
-body{background:#F6F4EF;display:flex;align-items:center;justify-content:center}
-img{width:min(260px,60vw);height:auto;display:block}
-</style>
+<link rel="preload" href="/assets/fonts/libre-baskerville-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/libre-baskerville-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<meta name="theme-color" content="#F6F4EF">
 </head>
 <body>
-<img src="/assets/img/logo-vertical-positivo.svg" alt="Cinelli Mori Assessoria" width="260" height="260">
+<a class="pular" href="#principal">Pular para o conteúdo</a>
+
+<header class="topo">
+<div class="conteudo">
+<a class="marca" href="/" aria-label="Cinelli Mori Assessoria, página inicial"><img src="/assets/img/logo-horizontal-positivo.svg" alt="Cinelli Mori Assessoria" width="384" height="83"></a>
+<nav class="menu" aria-label="Menu principal">
+<a href="/assessoria-contabil-e-tributaria/">Assessoria contábil e tributária</a>
+<a href="/pericia-contabil/">Perícia contábil</a>
+<a href="/responsavel-tecnico/">Responsável técnico</a>
+<a href="#contato">Contato</a>
+</nav>
+</div>
+</header>
+
+<main id="principal">
+
+<article class="texto" aria-labelledby="t-404">
+<div class="conteudo">
+<h1 id="t-404">Página não encontrada</h1>
+<p>O endereço pode ter mudado ou estar digitado com erro.</p>
+<p><a href="/">Ir para a página inicial</a></p>
+</div>
+</article>
+
+<section class="contato" id="contato" aria-labelledby="t-ct">
+<div class="conteudo">
+<div>
+<h2 id="t-ct">Contato</h2>
+<p>Toque em um dos contatos abaixo e fale com a Cinelli Mori.</p>
+</div>
+<div class="canais">
+<a class="canal claro" href="https://wa.me/5511943277858?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Cinelli%20Mori%20e%20gostaria%20de%20conversar." rel="noopener"><img src="/assets/img/redes/Digital_Glyph_Black_RGB_2026.svg" alt="" width="29" height="29"><strong>WhatsApp</strong> (11) 94327-7858</a>
+<a class="canal contorno" href="mailto:contato@cinellimori.com.br"><img src="/assets/img/email.svg" alt="" width="29" height="29"><span class="oculto">E-mail </span>contato@cinellimori.com.br</a>
+<a class="canal contorno" href="https://www.instagram.com/cinellimori/" rel="noopener"><img src="/assets/img/redes/Instagram_Glyph_White.svg" alt="" width="29" height="29"><strong>Instagram</strong> @cinellimori</a>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="rodape">
+<div class="conteudo">
+<img src="/assets/img/logo-horizontal-negativo.svg" alt="Cinelli Mori Assessoria" width="384" height="83">
+<div class="ident">
+<p class="razao-social">CINELLI MORI ASSESSORIA LTDA</p>
+<p>CNPJ 70.360.510/0001-55</p>
+<p>Av. Brigadeiro Faria Lima, 1811, Sala 1119, Jardim Paulistano, São Paulo/SP, CEP 01452-001</p>
+<p><a href="mailto:contato@cinellimori.com.br">contato@cinellimori.com.br</a></p>
+<p><a href="/privacidade/">Privacidade</a></p>
+</div>
+</div>
+</footer>
+
+<a class="flutua" href="https://wa.me/5511943277858?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Cinelli%20Mori%20e%20gostaria%20de%20conversar." rel="noopener"><img src="/assets/img/redes/Digital_Glyph_Black_RGB_2026.svg" alt="" width="29" height="29">WhatsApp</a>
+
+<script>
+(function(){
+  var f=document.querySelector('.flutua'),c=document.querySelector('#contato .canais');
+  if(!f||!c||!('IntersectionObserver' in window))return;
+  new IntersectionObserver(function(e){f.classList.toggle('recolhido',e[0].isIntersecting);}).observe(c);
+})();
+</script>
 </body>
 </html>
