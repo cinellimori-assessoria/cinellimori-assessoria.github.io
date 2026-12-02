@@ -199,6 +199,8 @@ a:hover{color:var(--grafite)}
 .canal.contorno{border:1px solid var(--papel);color:var(--papel)}
 .canal.contorno:hover{background:rgba(246,244,239,.14);color:var(--papel)}
 
+.junto{white-space:nowrap}
+
 /* Rodapé */
 .rodape{background:var(--grafite);color:var(--linha);font-size:13px;line-height:1.8}
 .rodape .conteudo{padding-block:48px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;align-items:flex-end}
